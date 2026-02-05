@@ -17,6 +17,8 @@ CFLAGS = -Wall -Werror -Wextra -g -std=c++98
 INCLUD = -I./include
 
 SRC =	main.cpp \
+		server.cpp \
+		client.cpp \
 
 SRCS = $(addprefix src/, $(SRC))
 DIR_OBJ = obj/

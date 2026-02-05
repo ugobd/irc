@@ -17,7 +17,7 @@ class client
 	public:
 		client();
 		~client();
-		int GetFd();
+		int getFd();
 
 		void SetFd(int fd);
 		void setIpAdd(std::string ipadd);

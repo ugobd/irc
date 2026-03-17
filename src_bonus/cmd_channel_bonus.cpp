@@ -4,6 +4,9 @@ void	server::change_mode(std::vector<std::string> cmds, std::vector<channel>::it
 {
 	if (it == _channels.end())
 		send_servrep(_clients[fd], "403", cmds[1], ":No such channel");
+	else if (!it->isMember(_clients[fd].getNickName()))
+		send_servrep(_clients[fd], "442", it->getName(), ":You're not on that channel");
+
 	else if (cmds.size() == 2)
 	{
 		std::string msg = ":server 324 " + _clients[fd].getNickName() + ' ' + it->getName() + ' ';
@@ -23,8 +26,7 @@ void	server::change_mode(std::vector<std::string> cmds, std::vector<channel>::it
 		msg.append("\r\n");
 		send(_clients[fd].getFd(), msg.c_str(), msg.size(), 0);
 	}
-	else if (!it->isMember(_clients[fd].getNickName()))
-		send_servrep(_clients[fd], "442", it->getName(), ":You're not on that channel");
+
 	else if (!it->isOperator(_clients[fd].getNickName()))
 		send_servrep(_clients[fd], "482", it->getName(), ":You're not channel operator");
 

@@ -106,8 +106,8 @@ PRIVMSG <client_nickname> :<message>
 
 `TOPIC` allow you to see and change the topic:
 ```bash
-TOPIC
-TOPIC <new_topic>
+TOPIC #<channel>
+TOPIC #<channel> <new_topic>
 ```
 if the topic is private you can see it but only operators can change it.
 ```bash
